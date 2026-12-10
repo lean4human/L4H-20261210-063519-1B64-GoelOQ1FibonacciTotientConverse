@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063519-1B64-GoelOQ1FibonacciTotientConverse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove Goel's Conjecture 4.4. For every odd prime $q$ with $S(q)\\ne\\varnothing$, there exists a prime $p$ such that\n$$\np\\equiv 1\\pmod q\n\\qquad\\text{and}\\qquad\nz(p)\\mid\\pi(q).\n$$",
+          "title": "Goel’s conjecture on the converse to the Fibonacci totient criterion (OQ1)",
+          "value": "An affirmative answer would characterize nonemptiness of a set of Fibonacci index classes with uniform totient divisibility by the existence of a prime satisfying a rank divisibility condition."
+        },
+        "zh": {
+          "statement": "证明 Goel 的猜想 4.4。对每个满足 $S(q)\\ne\\varnothing$ 的奇素数 $q$，都存在素数 $p$ 使得\n$$\np\\equiv 1\\pmod q\n\\qquad\\text{且}\\qquad\nz(p)\\mid\\pi(q).\n$$",
+          "title": "Goel 的斐波那契数欧拉函数判据逆命题（OQ1）",
+          "value": "若猜想成立，某个斐波那契指标剩余类上欧拉函数值恒被给定奇素数整除，就等价于存在满足指定同余和出现秩整除条件的素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aradhya Goel"
+        ],
+        "locator": "arXiv:2604.17847v3, §10, p. 10, OQ1, and §4, p. 6, Conjecture 4.4. The definitions are in §1, p. 1, including Definition 1.1.",
+        "path": "README.md",
+        "prior_credit": "Aradhya Goel posed Conjecture 4.4 and restated it as OQ1. His Theorem 3.1 proves that a prime $p\\equiv1\\pmod q$ with $z(p)\\mid\\pi(q)$ suffices for $S(q)\\ne\\varnothing$. Section 4 reports a computational check of the conjecture for odd primes $q\\le 50{,}000$.",
+        "revision": "b00c4845b460166712c23899439affa64fb83118",
+        "sha256": "4de816c7f49888c32363a700478eceddce603cdd34d5324bb1fcda2ab8881311"
+      },
+      "state": "preparing",
+      "target_digest": "cecad28ffda55aa6a30b630ae3d430e7c01b97109c9a5810fcf4f33ad89cbcd0"
+    }
+  }
 }
