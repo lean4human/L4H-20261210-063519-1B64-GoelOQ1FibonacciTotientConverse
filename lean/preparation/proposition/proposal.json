@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, the Pisano period $\\pi(n)$ is the least positive integer $t$ such that $F_{m+t}\\equiv F_m\\pmod n$ for every integer $m\\ge 0$.",
+      "id": "pisano-period",
+      "lean_fragment": "noncomputable def GoelOQ1.pisanoPeriod (n : ℕ) : ℕ :=\n  sInf {t : ℕ | 0 < t ∧ ∀ m : ℕ, Nat.fib (m + t) % n = Nat.fib m % n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a prime $p$, its rank of apparition $z(p)$ is the least positive integer $k$ such that $p\\mid F_k$.",
+      "id": "rank-of-apparition",
+      "lean_fragment": "noncomputable def GoelOQ1.zeroRank (p : ℕ) : ℕ :=\n  sInf {k : ℕ | 0 < k ∧ p ∣ Nat.fib k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(F_m)_{m\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$, and $F_{m+2}=F_{m+1}+F_m$. Write $\\varphi$ for Euler's totient function on positive integers.\n\nFor a positive integer $n$, the Pisano period $\\pi(n)$ is the least positive integer $t$ such that $F_{m+t}\\equiv F_m\\pmod n$ for every integer $m\\ge 0$. For a prime $p$, its rank of apparition $z(p)$ is the least positive integer $k$ such that $p\\mid F_k$.\n\nFor each odd prime $q$, define\n$$\nS(q)=\\bigl\\{\\,r\\in\\mathbb Z/\\pi(q)\\mathbb Z:\\ q\\mid\\varphi(F_m)\\ \\text{for every integer }m\\ge 1\\text{ with }m\\equiv r\\pmod{\\pi(q)}\\,\\bigr\\}.\n$$",
+      "id": "uniform-totient-divisibility",
+      "lean_fragment": "def GoelOQ1.goodResidues (q : ℕ) : Set ℕ :=\n  {r | r < GoelOQ1.pisanoPeriod q ∧\n    ∀ m : ℕ, 0 < m → Nat.ModEq (GoelOQ1.pisanoPeriod q) m r →\n      q ∣ Nat.totient (Nat.fib m)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Goel's Conjecture 4.4. For every odd prime $q$ with $S(q)\\ne\\varnothing$, there exists a prime $p$ such that\n$$\np\\equiv 1\\pmod q\n\\qquad\\text{and}\\qquad\nz(p)\\mid\\pi(q).\n$$",
+      "id": "odd-prime-converse",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ q : ℕ, q.Prime → Odd q → (GoelOQ1.goodResidues q).Nonempty →\n    ∃ p : ℕ, p.Prime ∧ Nat.ModEq q p 1 ∧\n      GoelOQ1.zeroRank p ∣ GoelOQ1.pisanoPeriod q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b00c4845b460166712c23899439affa64fb83118",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the positive-index residue-class condition and the converse implication using natural-number representatives and divisibility.",
+      "credit": "Aradhya Goel stated Conjecture 4.4 and restated it as OQ1. His Theorem 3.1 establishes the sufficient direction, and §4 reports a computational check through 50,000.",
+      "motivation": "A prime satisfying the given congruence and rank divisibility forces totient divisibility along a residue class. The converse asks whether uniform divisibility forces the existence of such a prime.",
+      "statement": "Prove Goel's Conjecture 4.4. For every odd prime $q$ with $S(q)\\ne\\varnothing$, there exists a prime $p$ such that\n$$\np\\equiv 1\\pmod q\n\\qquad\\text{and}\\qquad\nz(p)\\mid\\pi(q).\n$$",
+      "title": "Goel’s conjecture on the converse to the Fibonacci totient criterion (OQ1)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用自然数代表元表达指标剩余类，并把正指标上的欧拉函数整除条件与素数的存在性写成一个蕴含。",
+      "credit": "Aradhya Goel 提出了猜想 4.4，并在开放问题 OQ1 中重述。定理 3.1 证明充分方向，第 4 节报告了对截至 50,000 的奇素数所作的计算核验。",
+      "motivation": "满足指定同余和出现秩整除条件的素数，可使欧拉函数值在一个指标剩余类上恒被给定奇素数整除。逆向猜想问，这种统一整除性是否迫使这样的素数存在。",
+      "statement": "证明 Goel 的猜想 4.4。对每个满足 $S(q)\\ne\\varnothing$ 的奇素数 $q$，都存在素数 $p$ 使得\n$$\np\\equiv 1\\pmod q\n\\qquad\\text{且}\\qquad\nz(p)\\mid\\pi(q).\n$$",
+      "title": "Goel 的斐波那契数欧拉函数判据逆命题（OQ1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063519-1B64-GoelOQ1FibonacciTotientConverse",
+  "review_scope": {
+    "boundary_cases": "The odd prime q = 5 is included. The class r = 0 has positive members starting with π(q). The totient is defined on positive integers, so the class test starts at m = 1. With the convention φ(0) = 0, the test at index zero is automatically true.",
+    "correspondence": {
+      "conclusion": "For each such q the conclusion asserts a prime p congruent to one modulo q whose rank of apparition divides the Pisano period of q.",
+      "correspondence": "Canonical representatives turn S(q) into GoelOQ1.goodResidues q. Nat.ModEq gives both congruences, Nat.totient evaluates the totient, and the two natural infima give the minimal positive indices.",
+      "definitions": "Definition 1.1 uses uniform totient divisibility along a class modulo the Pisano period. The preceding paragraph defines the period of Fibonacci residues and the rank as the least positive index at which a prime divides the term.",
+      "hypotheses": "Fix an odd prime q and assume that S(q) contains a class. A class is good if q divides the totient of every Fibonacci number whose positive index belongs to that class.",
+      "reviewer": "site-review-i-AahGlS7Z2ezahKhAWlEx9g4OIS5cRmlNF0CIJJbgk",
+      "scope": "The target records the implication from nonempty S(q) to an aligned prime. Theorem 3.1 provides the sufficient direction, and the questions about uniqueness, density and quotient values have distinct source coordinates.",
+      "source_statement": "Goel asks for a proof of Conjecture 4.4 in arXiv:2604.17847v3, §10, p. 10, OQ1. The exact implication for every odd prime q is stated in §4, p. 6."
+    },
+    "dependencies": "The frozen file imports Mathlib and uses Nat.fib, Nat.totient, Nat.ModEq, primality, oddness, divisibility and natural sInf. The sufficient implication and the bounded computation provide context for the open converse.",
+    "domains": "The period is used at positive moduli. The integers q and p are respectively an odd prime and a prime. The period check ranges over nonnegative indices, the rank over positive indices, and the totient uses positive Fibonacci numbers.",
+    "nonvacuity": "Fibonacci residue pairs evolve bijectively on a finite set modulo a positive integer, so the period and rank sets have positive members. Every class has a positive index. Table 1 gives q = 3, p = 7 and π(3) = z(7) = 8, so Theorem 3.1 gives a nonempty S(3).",
+    "preparer": "site-publication-b00c4845b460166712c23899439affa64fb83118",
+    "reviewer": "site-review-i-AahGlS7Z2ezahKhAWlEx9g4OIS5cRmlNF0CIJJbgk",
+    "source_sha256": "4de816c7f49888c32363a700478eceddce603cdd34d5324bb1fcda2ab8881311",
+    "target_digest": "cecad28ffda55aa6a30b630ae3d430e7c01b97109c9a5810fcf4f33ad89cbcd0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aradhya Goel"
+    ],
+    "locator": "arXiv:2604.17847v3, §10, p. 10, OQ1, and §4, p. 6, Conjecture 4.4. The definitions are in §1, p. 1, including Definition 1.1.",
+    "path": "README.md",
+    "prior_credit": "Aradhya Goel posed Conjecture 4.4 and restated it as OQ1. His Theorem 3.1 proves that a prime $p\\equiv1\\pmod q$ with $z(p)\\mid\\pi(q)$ suffices for $S(q)\\ne\\varnothing$. Section 4 reports a computational check of the conjecture for odd primes $q\\le 50{,}000$.",
+    "revision": "b00c4845b460166712c23899439affa64fb83118",
+    "sha256": "4de816c7f49888c32363a700478eceddce603cdd34d5324bb1fcda2ab8881311"
+  },
+  "source_digest": "4de816c7f49888c32363a700478eceddce603cdd34d5324bb1fcda2ab8881311",
+  "sources": {
+    "README.md": {
+      "sha256": "4de816c7f49888c32363a700478eceddce603cdd34d5324bb1fcda2ab8881311"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least positive period of the Fibonacci residues modulo n. -/\nnoncomputable def GoelOQ1.pisanoPeriod (n : ℕ) : ℕ :=\n  sInf {t : ℕ | 0 < t ∧ ∀ m : ℕ, Nat.fib (m + t) % n = Nat.fib m % n}\n\n/-- The least positive index of a Fibonacci number divisible by p. -/\nnoncomputable def GoelOQ1.zeroRank (p : ℕ) : ℕ :=\n  sInf {k : ℕ | 0 < k ∧ p ∣ Nat.fib k}\n\n/-- The canonical representatives of the residue classes in Goel's S(q). -/\ndef GoelOQ1.goodResidues (q : ℕ) : Set ℕ :=\n  {r | r < GoelOQ1.pisanoPeriod q ∧\n    ∀ m : ℕ, 0 < m → Nat.ModEq (GoelOQ1.pisanoPeriod q) m r →\n      q ∣ Nat.totient (Nat.fib m)}\n\n/-- Aradhya Goel, arXiv:2604.17847v3, Conjecture 4.4 and OQ1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, q.Prime → Odd q → (GoelOQ1.goodResidues q).Nonempty →\n    ∃ p : ℕ, p.Prime ∧ Nat.ModEq q p 1 ∧\n      GoelOQ1.zeroRank p ∣ GoelOQ1.pisanoPeriod q\n",
+    "state": "preparing",
+    "target_digest": "cecad28ffda55aa6a30b630ae3d430e7c01b97109c9a5810fcf4f33ad89cbcd0"
+  },
+  "target_id": "proposition"
+}

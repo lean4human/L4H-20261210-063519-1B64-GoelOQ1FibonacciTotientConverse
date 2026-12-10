@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The period check includes m = 0 because it describes the entire sequence. The positivity bound on t excludes the zero shift from the minimum.",
+      "clause": "pisano-period",
+      "conclusion": "Equal remainders express congruence of F_(m+t) and F_m modulo n. The selected t meets that condition for every nonnegative m.",
+      "definitions": "The period of F_m modulo n in §1 is the least positive period. The natural-number infimum of the nonempty set of periods selects that least positive member.",
+      "dependencies": "Mathlib natural remainders and Nat.fib give the period test. The recurrence on residue pairs ensures that the set to which sInf is applied is nonempty.",
+      "hypotheses": "The written definition takes a positive modulus n. Every period call in the final proposition or its residue predicate specializes to an odd prime q, which is positive.",
+      "nonvacuity": "Modulo positive n the transition from (a,b) to (b,a+b) is a permutation, with inverse from (a,b) to (b-a,a). The initial pair returns after a positive number of steps.",
+      "quantifiers": "The manuscript minimizes over positive shifts t that preserve the residues at every nonnegative index m. Lean puts that universal quantifier inside the set of shifts.",
+      "scope_and_credit": "Goel uses the classical Pisano period immediately before Definition 1.1. The Lean clause formalizes this period for the ordinary Fibonacci sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity test excludes index zero, where F_0 = 0 would be divisible by every prime. It keeps the first positive index required by the source.",
+      "clause": "rank-of-apparition",
+      "conclusion": "The rank index satisfies p dividing F_k. The resulting z(p) occurs as the divisor on the left of the final rank-period divisibility.",
+      "definitions": "The rank of apparition in §1 is the smallest positive index of a term divisible by p. The natural infimum selects the least member of the nonempty set of indices.",
+      "dependencies": "The definition uses Mathlib Nat.fib, natural divisibility and sInf. Existence of the minimum follows from the positive period modulo p.",
+      "hypotheses": "The written definition is at primes. The sole use of GoelOQ1.zeroRank in the proposition accompanies the witness condition p.Prime.",
+      "nonvacuity": "A positive period modulo p returns to the residue of F_0 and supplies a positive index with p dividing the term, ensuring the rank set is nonempty.",
+      "quantifiers": "The rank is minimized over positive k with p dividing F_k. The target uses it after introducing the existential witness p and requiring that p be prime.",
+      "scope_and_credit": "This is the classical rank of apparition as defined in Goel’s introduction. OQ1 uses the rank at the existentially quantified prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The representative r = 0 is allowed. The positive totient domain excludes index zero, where the extension φ(0) = 0 would make the divisibility automatic.",
+      "clause": "uniform-totient-divisibility",
+      "conclusion": "The membership test concludes q divides Nat.totient (Nat.fib m), exactly the totient divisibility required for each positive member of that class.",
+      "definitions": "Definition 1.1 forms a subset of the residue classes modulo π(q). The natural r below the positive period is the unique canonical representative of its class.",
+      "dependencies": "The membership definition uses Mathlib Fibonacci and Euler totient functions, modular equality, and the previously defined least positive Pisano period.",
+      "hypotheses": "The definition is applied at an odd prime q. The index test binds a natural m and requires its positivity and congruence to r.",
+      "nonvacuity": "A positive period ensures every class has positive indices. The representative r = 0 gives positive members m = π(q), 2π(q) and so on.",
+      "quantifiers": "Nonemptiness asks for a representative r. Membership requires divisibility for every positive m congruent to r modulo π(q).",
+      "scope_and_credit": "The clause implements Definition 1.1 as stated by Goel. It requires uniform divisibility on a class and quantifies over every positive member.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime q = 5 belongs to the statement. The q = 5 exclusions in Theorem 4.2 and Lemma 4.3 apply to those separate results.",
+      "clause": "odd-prime-converse",
+      "conclusion": "The conclusion gives a prime p congruent to one modulo q with z(p) dividing π(q). The congruence and the rank condition refer to the same p, which can depend on q.",
+      "definitions": "The antecedent is nonemptiness of the good residues. The witness congruence is Nat.ModEq q p 1, with rank and period evaluated at p and q respectively.",
+      "dependencies": "The target uses the three local definitions together with Mathlib primality, oddness, modular congruence and natural divisibility.",
+      "hypotheses": "The hypotheses are q.Prime, Odd q and (GoelOQ1.goodResidues q).Nonempty, matching the domain and premise in Conjecture 4.4.",
+      "nonvacuity": "Goel’s Table 1 records q = 3, p = 7 and π(3) = z(7) = 8. Theorem 3.1 then yields a nonempty S(3), showing the antecedent can occur.",
+      "quantifiers": "Every natural q satisfying primality and oddness is covered. For each q with nonempty S(q), a single existential prime p satisfies both required relations.",
+      "scope_and_credit": "Aradhya Goel’s Conjecture 4.4 is the target. OQ1 restates it, Theorem 3.1 proves sufficiency, and the bounded computation supports the conjecture over a finite range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "24ad8a2435fa8c128d8cd9903c9e939fb7554ce15cdc80ca521eeb6a6d12ab76",
+  "repository": "lean4human/L4H-20261210-063519-1B64-GoelOQ1FibonacciTotientConverse",
+  "reviewer_operation": "site-review-i-AahGlS7Z2ezahKhAWlEx9g4OIS5cRmlNF0CIJJbgk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OQ1 on p. 10 explicitly calls for a proof of Conjecture 4.4 on p. 6 for every odd prime q. The frozen manuscript supplies the classical period and rank from §1 and the universal class condition of Definition 1.1. Lean expresses the class using canonical representatives and keeps the implication from nonempty S(q) to one prime satisfying both relations. All source conditions of the stated implication are covered.",
+  "source_digest": "4de816c7f49888c32363a700478eceddce603cdd34d5324bb1fcda2ab8881311",
+  "target_id": "proposition"
+}
